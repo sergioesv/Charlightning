@@ -96,6 +96,8 @@ const espera = {
     this.agradeciendo = false;
     $("espera").classList.remove("listo");
     $("espera-gracias").hidden = true;
+    $("espera-nequi").hidden = true;
+    $("espera-apoyar").setAttribute("aria-expanded", "false");
     $("espera-texto").textContent = texto;
     $("espera-tiempo").textContent = "";
     $("espera").hidden = false;
@@ -460,7 +462,14 @@ class Calculadora {
     $("b-guardar").addEventListener("click", () => this.trabajar("b-guardar", () => this.guardar()));
     $("b-calcular").addEventListener("click", () => this.trabajar("b-calcular", () => this.calcular()));
     $("espera-cerrar").addEventListener("click", () => espera.cerrar());
-    $("espera-apoyar").addEventListener("click", () => registrar("apoyar"));
+    $("espera-apoyar").addEventListener("click", () => {
+      const caja = $("espera-nequi");
+      const imagen = caja.querySelector("img");
+      if (!imagen.getAttribute("src")) imagen.src = imagen.dataset.src;   // el QR se baja solo si lo piden
+      caja.hidden = !caja.hidden;
+      $("espera-apoyar").setAttribute("aria-expanded", String(!caja.hidden));
+      if (!caja.hidden) registrar("apoyar");
+    });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && espera.agradeciendo) espera.cerrar(); });
     $("b-informe").addEventListener("click", () => this.trabajar("b-informe", () => this.informe(), "Generando el informe…"));
     $("b-desglose").addEventListener("click", () => this.trabajar("b-desglose", () => this.deDondeViene(), "Probando cada medida de protección…"));

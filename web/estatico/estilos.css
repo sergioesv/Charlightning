@@ -691,6 +691,11 @@ details.proyecto[open] { background: #fafbfd; }
 #espera #espera-gracias p { margin: 0 0 10px; }
 #espera #espera-gracias .acciones { text-align: right; margin: 12px 0 0; }
 #espera.listo .barra, #espera.listo .pequeno { display: none; }
+#espera .enlace { background: none; border: 0; padding: 0; font: inherit; color: var(--azul); text-decoration: underline; cursor: pointer; }
+#espera .nequi { text-align: center; margin: 0 0 10px; padding: 8px; background: #fff; border: 1px solid #b9b9b9; }
+#espera .nequi img { display: block; margin: 0 auto 6px; max-width: 100%; height: auto; }
+#espera .nequi p { margin: 0 0 6px; }
+#espera .nequi .pequeno { display: block; }
 @keyframes espera-pasa { to { left: 100%; } }
 @media (prefers-reduced-motion: reduce) {
   #espera .barra::before { animation: none; left: 0; width: 100%; opacity: .6; }
