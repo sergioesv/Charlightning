@@ -134,8 +134,6 @@ h2 {
 
 .subtitulo { color: var(--suave); font-style: italic; margin-top: 0; }
 .pequeno { color: var(--suave); font-size: 10px; }
-.apoyo { margin: 4px 0 0; padding: 6px 10px; border-left: 4px solid var(--azul); background: var(--azul-claro); font-size: 11px; }
-.apoyo[hidden] { display: none; }
 
 /* --- Cajas --------------------------------------------------------------- */
 
@@ -690,6 +688,9 @@ details.proyecto[open] { background: #fafbfd; }
   animation: espera-pasa 1.5s linear infinite;
 }
 #espera .pequeno { margin: 8px 0 0; }
+#espera #espera-gracias p { margin: 0 0 10px; }
+#espera #espera-gracias .acciones { text-align: right; margin: 12px 0 0; }
+#espera.listo .barra, #espera.listo .pequeno { display: none; }
 @keyframes espera-pasa { to { left: 100%; } }
 @media (prefers-reduced-motion: reduce) {
   #espera .barra::before { animation: none; left: 0; width: 100%; opacity: .6; }

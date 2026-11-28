@@ -91,7 +91,11 @@ function huella(texto) {
 const espera = {
   inicio: 0,
   reloj: null,
+  agradeciendo: false,
   mostrar(texto) {
+    this.agradeciendo = false;
+    $("espera").classList.remove("listo");
+    $("espera-gracias").hidden = true;
     $("espera-texto").textContent = texto;
     $("espera-tiempo").textContent = "";
     $("espera").hidden = false;
@@ -103,8 +107,24 @@ const espera = {
       $("espera-tiempo").textContent = s >= 3 ? `Van ${s} s…` : "";
     }, 500);
   },
-  ocultar() {
+  // El informe ya está: la misma ventana pasa a dar las gracias y a ofrecer apoyar el proyecto.
+  agradecer() {
     clearInterval(this.reloj);
+    this.agradeciendo = true;
+    $("espera-texto").textContent = "Informe generado.";
+    $("espera").classList.add("listo");
+    $("espera-gracias").hidden = false;
+    $("espera-cerrar").focus();
+  },
+  cerrar() {
+    this.agradeciendo = false;
+    this.ocultar();
+  },
+  ocultar() {
+    if (this.agradeciendo) return;
+    clearInterval(this.reloj);
+    $("espera").classList.remove("listo");
+    $("espera-gracias").hidden = true;
     $("espera").hidden = true;
     document.body.removeAttribute("aria-busy");
   },
@@ -439,6 +459,9 @@ class Calculadora {
     $("archivo").addEventListener("change", (e) => this.abrirArchivo(e.target));
     $("b-guardar").addEventListener("click", () => this.trabajar("b-guardar", () => this.guardar()));
     $("b-calcular").addEventListener("click", () => this.trabajar("b-calcular", () => this.calcular()));
+    $("espera-cerrar").addEventListener("click", () => espera.cerrar());
+    $("espera-apoyar").addEventListener("click", () => registrar("apoyar"));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && espera.agradeciendo) espera.cerrar(); });
     $("b-informe").addEventListener("click", () => this.trabajar("b-informe", () => this.informe(), "Generando el informe…"));
     $("b-desglose").addEventListener("click", () => this.trabajar("b-desglose", () => this.deDondeViene(), "Probando cada medida de protección…"));
     $("b-ejemplo").addEventListener("click", () => this.pedirEjemplo("casa_rural", true));
@@ -768,13 +791,12 @@ class Calculadora {
   // Recalcula ANTES de escribir: el informe no puede mezclar datos nuevos con riesgos viejos.
   async informe() {
     registrar("informe");
-    $("apoyo").hidden = true;
     const {caso} = await this.alDia();
     decir("Generando el informe: buscando medidas de protección y dibujando las figuras…");
     const respuesta = await postJson("/api/informe", {caso, proyecto: this.proyecto.leer()});
     descargar(await respuesta.blob(), "Memoria de calculo.pdf");
     decir("Informe generado.");
-    $("apoyo").hidden = false;
+    espera.agradecer();
   }
 
   async deDondeViene() {

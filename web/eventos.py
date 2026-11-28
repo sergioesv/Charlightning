@@ -14,7 +14,7 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
-PASOS = ("ejemplo", "ciudad", "ubicacion", "buscar", "calcular", "informe")
+PASOS = ("ejemplo", "ciudad", "ubicacion", "buscar", "calcular", "informe", "apoyar")
 MAX_BYTES = 20 * 1024 * 1024   # tope del archivo: más allá se deja de anotar
 
 
