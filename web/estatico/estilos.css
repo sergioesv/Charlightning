@@ -134,6 +134,8 @@ h2 {
 
 .subtitulo { color: var(--suave); font-style: italic; margin-top: 0; }
 .pequeno { color: var(--suave); font-size: 10px; }
+.apoyo { margin: 4px 0 0; padding: 6px 10px; border-left: 4px solid var(--azul); background: var(--azul-claro); font-size: 11px; }
+.apoyo[hidden] { display: none; }
 
 /* --- Cajas --------------------------------------------------------------- */
 

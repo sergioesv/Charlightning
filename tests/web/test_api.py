@@ -399,3 +399,8 @@ def test_los_pasos_se_cuentan_por_visitante_sin_guardar_la_ip(cliente, tmp_path)
     assert dia["calcular"] == {"visitantes": 1, "veces": 2}
     crudo = (tmp_path / "eventos.jsonl").read_text(encoding="utf-8")
     assert "testclient" not in crudo and "cualquier" not in crudo
+
+
+def test_el_aviso_de_apoyo_esta_en_la_calculadora_y_oculto(cliente):
+    pagina = cliente.get("/").text
+    assert 'id="apoyo"' in pagina and "hidden" in pagina and "/apoyar.html" in pagina

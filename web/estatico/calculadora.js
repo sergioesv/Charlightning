@@ -768,11 +768,13 @@ class Calculadora {
   // Recalcula ANTES de escribir: el informe no puede mezclar datos nuevos con riesgos viejos.
   async informe() {
     registrar("informe");
+    $("apoyo").hidden = true;
     const {caso} = await this.alDia();
     decir("Generando el informe: buscando medidas de protección y dibujando las figuras…");
     const respuesta = await postJson("/api/informe", {caso, proyecto: this.proyecto.leer()});
     descargar(await respuesta.blob(), "Memoria de calculo.pdf");
     decir("Informe generado.");
+    $("apoyo").hidden = false;
   }
 
   async deDondeViene() {
